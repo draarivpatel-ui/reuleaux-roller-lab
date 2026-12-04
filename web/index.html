@@ -5,15 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Reuleaux Constant-Width Roller Lab</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
   <header class="hero">
-    <div>
-      <p class="eyebrow">Offline parametric mathematics studio</p>
-      <h1>Reuleaux Constant-Width Roller &amp; Square-Hole Cam Lab</h1>
-      <p class="lede">Explore constant-width support geometry, Barbier's theorem, Blaschke-Lebesgue area, rolling between parallel rails, and the Watts square-hole orbital sweep.</p>
-    </div>
+    <h1>Reuleaux Constant-Width Roller &amp; Square-Hole Cam Lab</h1>
   </header>
 
   <main class="workspace">
@@ -62,20 +59,17 @@
 
       <article class="panel canvas-card">
         <h2>Constant-width verifier</h2>
-        <p>A rotating Reuleaux polygon remains trapped between fixed parallel jaws separated by exactly <em>w</em>.</p>
-        <canvas id="widthCanvas"></canvas>
+        <canvas id="widthCanvas" role="img" aria-label="Animated Reuleaux polygon held between parallel jaws separated by the constant width"></canvas>
       </article>
 
       <article class="panel canvas-card">
         <h2>Parallel-rail rolling bench</h2>
-        <p>The upper plate stays level because the distance between supporting parallel tangents is invariant.</p>
-        <canvas id="rollingCanvas"></canvas>
+        <canvas id="rollingCanvas" role="img" aria-label="Animated Reuleaux roller moving between level parallel rails"></canvas>
       </article>
 
       <article class="panel canvas-card">
         <h2>Square-pocket orbital sweep</h2>
-        <p>The contact-constrained pose is computed from exact circular-arc support extrema. The red curve is the moving centroid path.</p>
-        <canvas id="orbitalCanvas"></canvas>
+        <canvas id="orbitalCanvas" role="img" aria-label="Animated contact-constrained Reuleaux roller sweeping inside a square pocket"></canvas>
       </article>
     </section>
   </main>

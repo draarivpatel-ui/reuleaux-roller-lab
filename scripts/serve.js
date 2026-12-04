@@ -1,10 +1,25 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { extname, join, normalize, sep } from 'node:path';
+import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
-const port = Number(process.env.PORT ?? 4173);
+const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const requestedPort = Number(process.env.PORT ?? 4173);
+const contentSecurityPolicy = [
+  "default-src 'self' blob:",
+  "script-src 'self'",
+  "style-src 'self'",
+  "img-src 'self' data: blob:",
+  "connect-src 'none'",
+  "font-src 'none'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "frame-ancestors 'none'",
+  "worker-src 'none'",
+  "manifest-src 'none'",
+  "media-src 'none'",
+].join('; ');
 const types = new Map([
   ['.html', 'text/html; charset=utf-8'],
   ['.css', 'text/css; charset=utf-8'],
@@ -17,16 +32,16 @@ const types = new Map([
 
 const server = createServer(async (request, response) => {
   try {
-    const url = new URL(request.url ?? '/', 'http://127.0.0.1');
-    if (url.pathname === '/') {
+    const rawPath = (request.url ?? '/').split('?', 1)[0];
+    if (rawPath === '/') {
       response.writeHead(302, { location: '/web/index.html' });
       response.end();
       return;
     }
 
-    const pathname = decodeURIComponent(url.pathname);
-    const candidate = normalize(join(root, pathname));
-    if (!candidate.startsWith(normalize(root))) {
+    const pathname = decodeURIComponent(rawPath);
+    const candidate = resolve(root, `.${pathname}`);
+    if (candidate !== root && !candidate.startsWith(`${root}${sep}`)) {
       response.writeHead(403);
       response.end('forbidden');
       return;
@@ -36,6 +51,7 @@ const server = createServer(async (request, response) => {
     response.writeHead(200, {
       'content-type': types.get(extname(candidate)) ?? 'application/octet-stream',
       'cache-control': 'no-store',
+      'content-security-policy': contentSecurityPolicy,
       'x-content-type-options': 'nosniff',
     });
     response.end(body);
@@ -45,7 +61,9 @@ const server = createServer(async (request, response) => {
   }
 });
 
-server.listen(port, '127.0.0.1', () => {
+server.listen(requestedPort, '127.0.0.1', () => {
+  const address = server.address();
+  const port = typeof address === 'object' && address ? address.port : requestedPort;
   console.log(`local-only math studio: http://127.0.0.1:${port}/web/index.html`);
 });
 
