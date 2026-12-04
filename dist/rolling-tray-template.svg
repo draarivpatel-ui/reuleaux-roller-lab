@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="172.000mm" height="86.800mm" viewBox="0 0 172.000 86.800" version="1.1">
+  <desc>Deterministic parametric template generated locally by reuleaux-roller-lab</desc>
+  <g id="rolling-tray-footprint" fill="none" stroke="#111111" stroke-width="0.2">
+    <rect x="5.000" y="5.000" width="162.000" height="76.800"/>
+    <rect x="5.000" y="5.000" width="162.000" height="8.000" fill="#eeeeee"/>
+    <rect x="5.000" y="73.800" width="162.000" height="8.000" fill="#eeeeee"/>
+    <line x1="5.000" y1="13.000" x2="167.000" y2="13.000" stroke-dasharray="2 1"/>
+    <line x1="5.000" y1="73.800" x2="167.000" y2="73.800" stroke-dasharray="2 1"/>
+  </g>
+  <text x="5.000" y="5.000" font-family="monospace" font-size="3" fill="#333333">Parallel rail rolling tray w=60 mm clearance=0.4 mm</text>
+</svg>

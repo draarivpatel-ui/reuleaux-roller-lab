@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Reuleaux Constant-Width Roller Lab</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Offline parametric mathematics studio</p>
+      <h1>Reuleaux Constant-Width Roller &amp; Square-Hole Cam Lab</h1>
+      <p class="lede">Explore constant-width support geometry, Barbier's theorem, Blaschke-Lebesgue area, rolling between parallel rails, and the Watts square-hole orbital sweep.</p>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel controls" aria-label="Parametric controls">
+      <h2>Parameters</h2>
+      <label>Constant width w (mm)
+        <input id="width" type="number" min="20" max="120" step="1" value="60">
+      </label>
+      <label>Reuleaux polygon
+        <select id="sides">
+          <option value="3" selected>triangle</option>
+          <option value="5">pentagon</option>
+        </select>
+      </label>
+      <label>Roller thickness (mm)
+        <input id="thickness" type="number" min="3" max="40" step="0.5" value="12">
+      </label>
+      <label>FDM clearance per side (mm)
+        <input id="clearance" type="number" min="0.1" max="2" step="0.05" value="0.4">
+      </label>
+      <label>Roller vertex fillet (mm)
+        <input id="vertexFillet" type="number" min="0" max="3" step="0.1" value="0">
+      </label>
+      <label>Pocket corner fillet (mm)
+        <input id="cornerFillet" type="number" min="0" max="8" step="0.1" value="0.8">
+      </label>
+      <label>Arc facets for STL
+        <input id="segmentsPerArc" type="number" min="16" max="160" step="4" value="48">
+      </label>
+
+      <div class="button-grid">
+        <button id="exportStl" type="button">Export STL</button>
+        <button id="exportRollerSvg" type="button">Roller SVG</button>
+        <button id="exportFrameSvg" type="button">Frame SVG</button>
+        <button id="exportTraySvg" type="button">Tray SVG</button>
+      </div>
+      <p id="constraintStatus" class="constraint-status"></p>
+      <p class="note">All computation and export happen locally in this page. No network, CDN, font package, analytics, or runtime dependency is used.</p>
+    </aside>
+
+    <section class="results">
+      <article class="panel math-panel">
+        <h2>Exact checks</h2>
+        <div id="mathStats" class="stats-grid" aria-live="polite"></div>
+      </article>
+
+      <article class="panel canvas-card">
+        <h2>Constant-width verifier</h2>
+        <p>A rotating Reuleaux polygon remains trapped between fixed parallel jaws separated by exactly <em>w</em>.</p>
+        <canvas id="widthCanvas"></canvas>
+      </article>
+
+      <article class="panel canvas-card">
+        <h2>Parallel-rail rolling bench</h2>
+        <p>The upper plate stays level because the distance between supporting parallel tangents is invariant.</p>
+        <canvas id="rollingCanvas"></canvas>
+      </article>
+
+      <article class="panel canvas-card">
+        <h2>Square-pocket orbital sweep</h2>
+        <p>The contact-constrained pose is computed from exact circular-arc support extrema. The red curve is the moving centroid path.</p>
+        <canvas id="orbitalCanvas"></canvas>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Educational CAD/mathematics model. Export and print settings require independent validation for a specific machine and material.</p>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

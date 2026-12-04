@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="94.800mm" height="94.800mm" viewBox="0 0 94.800 94.800" version="1.1">
+  <desc>Deterministic parametric template generated locally by reuleaux-roller-lab</desc>
+  <g id="square-pocket-frame" fill="none" stroke="#111111" stroke-width="0.2">
+    <rect x="5.000" y="5.000" width="84.800" height="84.800"/>
+    <rect x="17.000" y="17.000" width="60.800" height="60.800" rx="0.000"/>
+  </g>
+  <text x="5.000" y="5.000" font-family="monospace" font-size="3" fill="#333333">Square pocket frame w=60 mm clearance=0.4 mm wall=12 mm</text>
+</svg>

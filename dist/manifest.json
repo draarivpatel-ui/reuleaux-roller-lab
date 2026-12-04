@@ -1,0 +1,56 @@
+{
+  "generator": "reuleaux-roller-lab",
+  "units": "mm",
+  "deterministic": true,
+  "parameters": {
+    "width": 60,
+    "thickness": 12,
+    "clearance": 0.4,
+    "wall": 12,
+    "frameThickness": 5,
+    "trayBaseThickness": 4,
+    "trayRailWidth": 8,
+    "trayRailHeight": 8,
+    "segmentsPerArc": 48,
+    "vertexFillet": 0,
+    "bedLimit": 180
+  },
+  "files": [
+    {
+      "path": "dist/triangleRoller.stl",
+      "sha256": "3c5be4ef1938a1a4f5c1a2a797fa61665344081fea64ff1e4eb1bbd25ccdbc06"
+    },
+    {
+      "path": "dist/pentagonRoller.stl",
+      "sha256": "3a6763ba1425646b41f01e339c4aa830fe12b489832e0f673fc1377527c423d8"
+    },
+    {
+      "path": "dist/rollingTray.stl",
+      "sha256": "565faa04c6cc867ef41ccff480a34c8472c3d55b9adff9fc214b92a93961f347"
+    },
+    {
+      "path": "dist/squarePocketFrame.stl",
+      "sha256": "faa250e60a402846f3af7359e9aa779278446b3be2b1e82fbc603529b9a35c36"
+    },
+    {
+      "path": "dist/reuleaux-triangle-template.svg",
+      "sha256": "a746133af580de35525c1c9a229d5c1ecf872bb403a06a22de6cc66c8de4d9b0"
+    },
+    {
+      "path": "dist/reuleaux-pentagon-template.svg",
+      "sha256": "a0cddb0a672caf1cbfecbf26ab86b262062e01a8e034ed5ed55d9b649332d6fb"
+    },
+    {
+      "path": "dist/square-pocket-frame-template.svg",
+      "sha256": "b875a9fc4ef56ae2187f7535866ec37b6b4093f66295aace28d94e613cb80a28"
+    },
+    {
+      "path": "dist/rolling-tray-template.svg",
+      "sha256": "373585054f1bc35dcacfb6a911093cfdb78099052bbf71a4aa6af3e1bdde1792"
+    },
+    {
+      "path": "cad/reuleaux_lab.scad",
+      "sha256": "8a64cd82d5c4e940261b4838e94ae0d29f7163b892661f75a663c6a544131258"
+    }
+  ]
+}
