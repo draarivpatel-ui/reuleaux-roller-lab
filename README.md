@@ -80,4 +80,4 @@ This repository contains a computational design, CAD geometry, simulation, expor
 
 ## License / usage
 
-The project is private draft material and currently marked `UNLICENSED` in `package.json`. Choose and document an explicit license before public distribution.
+The project is released under the MIT license in `LICENSE` and `package.json`.
